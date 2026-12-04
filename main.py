@@ -51,7 +51,7 @@ LAUNCH_G_PER_DRIFT = 0.3  # extra launch growth per unit of platform drift
 FAV_WEIGHT = 6.0          # favorites/visits multiplier weight
 MIN_LEVEL = 150.0         # ignore games whose fitted daily level is below this
 PROJ_THRESH = 100000.0    # only pick games projected to reach this many visits
-MAX_QUIET = 3             # pick budget, drift < 1.05
+MAX_QUIET = 2             # pick budget, drift < 0.985
 MAX_NORMAL = 6            # pick budget, 1.05 <= drift < 1.15
 MAX_VIRAL = 10            # pick budget, drift >= 1.15
 ELIGIBLE_VISITS = 25000
@@ -171,7 +171,7 @@ def rank_games(snapshot):
     drift = platform_drift(games)
     if drift < DRIFT_GATE:
         return []
-    if drift < 1.05:
+    if drift < 0.985:
         budget = MAX_QUIET
     elif drift < 1.15:
         budget = MAX_NORMAL
